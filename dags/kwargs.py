@@ -14,7 +14,10 @@ def xcoms_dag_kwargs():
         
         print("Extracting data... This is the first task")
         fetched_data = {"data": [1, 2, 3, 4, 5]}
-        ti.xcom_push(key='return_result', value=fetched_data)
+        fetched_data1 = {"data": [23,4,5,7,8,8]}
+        ti.xcom_push( key='return_value',value=fetched_data)
+        ti.xcom_push( key='return_value1',value=fetched_data1)
+
 
 
     @task.python
@@ -23,7 +26,7 @@ def xcoms_dag_kwargs():
         ti = kwargs['ti']
 
         # Pulling XComs pushed by the first task
-        fetched_data = ti.xcom_pull(task_ids='first_task', key='return_result')['data']
+        fetched_data = ti.xcom_pull(task_ids='first_task')['data']
         print("Transforming data... This is the second task")
 
         transformed_data = fetched_data*2
@@ -35,8 +38,8 @@ def xcoms_dag_kwargs():
     @task.python
     def third_task(**kwargs):
         ti = kwargs['ti']
-        load_data = ti.xcom_pull(task_ids='second_task', key='return_result')
-        return load_data 
+        load_data = ti.xcom_pull(task_ids='second_task',key="return_result")
+        ti.xcom_push(key='return_result', value=load_data)
         
     
     # Defining task dependencies

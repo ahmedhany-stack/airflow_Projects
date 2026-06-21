@@ -2,7 +2,7 @@ from airflow.sdk import dag, task
 
 
 @dag(
-        dag_id="versioned1_dag",
+        dag_id="kos_omak",
 )
 def versioned1_dag():
 
@@ -29,8 +29,13 @@ def versioned1_dag():
 
     @task.bash
     def third_task3():
-        return "echo hollo world"
+        return "mkdir ahmed"
+    @task.bash
 
+    @task.bash
+    def check_location():
+        # إنشاء المجلد مباشرة داخل الـ tmp الرئيسي للسيرفر وليس مجلد إيرفلو المؤقت
+        return "mkdir -p /tmp/ahmed"
 
     # Defining task dependencies
     first = first_task1()
@@ -39,8 +44,10 @@ def versioned1_dag():
     version=version_task()
     a=third_task2()
     m=third_task3()
+    c=check_location()
+
    
-    first >> second >> third >> version >> a >> m
+    first >> second >> third >> version >> a >> m >> c
 
 # Instantiating the DAG
 versioned1_dag()

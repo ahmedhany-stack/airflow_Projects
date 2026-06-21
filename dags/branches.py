@@ -14,6 +14,7 @@ def branch_dag():
                                "db_extracted_data":[4,5,6],
                                "s3_extracted_data":[7,8,9],
                                "weekend_flag":"false"}
+        
         ti.xcom_push(key='return_value',value=extracted_data_dict)
 
     @task.python

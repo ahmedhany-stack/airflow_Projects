@@ -4,7 +4,7 @@ from airflow.sdk import dag, task
 @dag(
         dag_id="first_dag",
 )
-def first_dag():
+def first_dag1234():
 
     @task.python
     def first_task():
@@ -27,4 +27,4 @@ def first_dag():
     first >> second >> third
 
 # Instantiating the DAG
-first_dag()
+first_dag1234()
