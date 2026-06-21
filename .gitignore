@@ -1,10 +1,22 @@
-# Python-generated files
+# Python bytecode
 __pycache__/
-*.py[oc]
+*.pyc
+*.pyo
+
+# Build files
 build/
 dist/
+*.egg-info/
 wheels/
-*.egg-info
 
 # Virtual environments
-.venv
+venv/
+.venv/
+
+# Airflow
+logs/
+.airflow/
+airflow.db
+
+# OS / misc
+.DS_Store
