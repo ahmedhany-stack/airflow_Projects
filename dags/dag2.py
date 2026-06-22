@@ -35,7 +35,8 @@ def versioned1_dag():
     @task.bash
     def check_location():
         # إنشاء المجلد مباشرة داخل الـ tmp الرئيسي للسيرفر وليس مجلد إيرفلو المؤقت
-        return "mkdir -p /tmp/ahmed"
+        return "cat file.txt  "
+      
 
     # Defining task dependencies
     first = first_task1()
